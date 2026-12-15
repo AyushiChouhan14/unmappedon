@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>unmappedOn – Travel with people you haven’t met yet</title>
+<meta name="description" content="Group trips across India and the world. Travel solo, with friends, or with new people. Hosted by your guide and friend.">
+<meta name="theme-color" content="#050505"><meta property="og:title" content="UnmappedOn – Leave The Map Behind"><meta property="og:description" content="Group trips across India and the world. Travel solo, with friends, or with new people."><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --bg2:#0d0d0f; --card:#121215; --line:#26262b;
+  --text:#f1ece3; --mute:#9b978f; --blue:#2f7fee; --teal:#47d1bd; --rose:#ff7a6b;
+  --r:20px; color-scheme:dark;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:84px 0}
+.sec-head{margin-bottom:34px;max-width:620px}
+.sec-head h2{font-size:clamp(30px,5vw,46px);margin-bottom:10px}
+.sec-head p{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s;cursor:pointer;font-family:inherit;font-size:15px;color:var(--text);background:transparent}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue)}
+.btn.gold{background:var(--blue);color:#ffffff;border-color:var(--blue)}
+.btn.gold:hover{background:#5b9bf5}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(5,5,5,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 22px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.logo b{color:var(--blue)}
+.links{display:flex;gap:6px;align-items:center}
+.links a,.links button{padding:9px 11px;border-radius:999px;color:var(--mute);font:500 14px 'DM Sans',sans-serif;background:none;border:0;cursor:pointer;transition:color .2s,background .2s}
+.links a:hover,.links button:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.links .call{background:var(--blue);color:#ffffff;font-weight:700;margin-left:6px}
+.links .call:hover{background:#5b9bf5;color:#ffffff}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .25s}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:120px 0 70px;overflow:hidden}
+.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.topo path{fill:none;stroke:var(--blue);stroke-width:1;opacity:.35;stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 5s ease-out forwards}
+.topo path:nth-child(even){stroke:var(--teal);opacity:.22}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0,var(--bg) 78%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.pill{display:inline-block;padding:7px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:13.5px;margin-bottom:24px;background:rgba(255,255,255,.03)}
+.hero h1{font-size:clamp(44px,9.5vw,112px);font-weight:800;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{max-width:520px;color:var(--mute);font-size:clamp(16px,2.2vw,19px);margin:24px 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:52px;padding-top:26px;border-top:1px solid var(--line);max-width:520px}
+.stats div{font-size:13.5px;color:var(--mute)}
+.stats strong{display:block;font:800 28px 'Bricolage Grotesque';color:var(--text)}
+
+/* trips */
+#trips{background:var(--bg2);border-block:1px solid var(--line)}
+.tabs{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;margin-bottom:30px;background:var(--bg);max-width:100%;overflow-x:auto}
+.tabs button{padding:11px 20px;border-radius:999px;border:0;background:none;color:var(--mute);font:600 14.5px 'DM Sans';cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:var(--blue);color:#ffffff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s;animation:pop .4s ease both}
+.trip:hover{transform:translateY(-5px);border-color:#44444c}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.art{height:170px;position:relative;display:flex;align-items:flex-end;padding:16px;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.art svg path{fill:none;stroke:#fff;stroke-width:1}
+.tag{position:relative;z-index:1;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px}
+.body p{color:var(--mute);font-size:14.5px;flex:1}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price{font:800 22px 'Bricolage Grotesque'}
+.price small{display:block;font:400 12px 'DM Sans';color:var(--mute)}
+.foot .btn{padding:11px 20px;font-size:14px}
+
+/* soon */
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.soon div{padding:26px;border:1px dashed #3a3a41;border-radius:var(--r);transition:border-color .3s,background .3s}
+.soon div:hover{border-color:var(--blue);background:rgba(47,127,238,.04)}
+.soon h3{font-size:22px;margin-bottom:6px}
+.soon span{color:var(--teal);font-size:13.5px;font-weight:700}
+.soon p{color:var(--mute);font-size:14.5px;margin-top:8px}
+
+/* blogs */
+#memories{background:var(--bg2);border-block:1px solid var(--line)}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.post{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--card);display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
+.post:hover{transform:translateY(-4px);border-color:#44444c}
+.post small{color:var(--blue);font-weight:700}
+.post h3{font-size:22px}
+.post p{color:var(--mute);font-size:14.5px}
+.post b{font-size:14px;margin-top:auto}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:start}
+.about p{color:var(--mute);margin-bottom:16px}
+.vals{display:grid;gap:14px}
+.vals div{padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.vals h3{font-size:19px;margin-bottom:4px}
+.vals p{font-size:14.5px;margin:0}
+
+/* contact */
+.contact{text-align:center;padding:64px 24px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 50% 0,rgba(47,127,238,.14),transparent 65%),var(--card)}
+.contact h2{font-size:clamp(30px,5vw,50px);margin-bottom:12px}
+.contact p{color:var(--mute);max-width:460px;margin:0 auto 28px}
+.contact .cta{justify-content:center}
+.contact .num{display:block;font:800 clamp(28px,6vw,44px) 'Bricolage Grotesque';margin-bottom:24px}
+.contact .num:hover{color:var(--blue)}
+footer{padding:36px 0 46px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:1120px){
+  section{padding:64px 0}
+  .burger{display:block}
+  .links{position:fixed;inset:calc(68px + env(safe-area-inset-top,0px)) 0 auto;flex-direction:column;align-items:stretch;padding:14px 20px 22px;background:rgba(5,5,5,.97);border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s ease;gap:2px}
+  .links.open{transform:none}
+  .links a,.links button{padding:15px 12px;font-size:17px;text-align:left;border-radius:12px}
+  .links .call{text-align:center;margin:10px 0 0}
+  .about{grid-template-columns:1fr;gap:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.topo path{stroke-dashoffset:0}}
+
+/* bike vibe */
+.road{position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,#34343b 0 10px,transparent 10px 18px)}
+.road i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue)}
+.bk{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rider{position:absolute;left:0;bottom:3px;width:34px;height:19px;color:var(--blue)}
+.hroad{position:absolute;left:0;right:0;bottom:34px;height:2px;z-index:2;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 22px,transparent 22px 44px);animation:road 1.6s linear infinite}
+.hbike{position:absolute;bottom:38px;left:-90px;width:70px;height:40px;z-index:2;color:var(--blue);animation:ride 16s linear infinite}
+@keyframes road{to{background-position:-44px 0}}
+@keyframes ride{to{left:105%}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+/* reveal */
+.rv{opacity:0;translate:0 30px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1),transform .3s,border-color .3s,background .3s}
+.rv.in{opacity:1;translate:0 0}
+/* video */
+.film{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#0b0c10}
+.film video{display:none;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ph{min-height:260px;aspect-ratio:16/9;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;background:radial-gradient(circle at 25% 30%,rgba(47,127,238,.45),transparent 55%),radial-gradient(circle at 78% 72%,rgba(71,209,189,.25),transparent 55%),#0b0c10}
+.ph[hidden]{display:none}
+.ph p{color:var(--mute)}
+.play{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--blue);font-size:26px;padding-left:5px;box-shadow:0 0 0 12px rgba(47,127,238,.2)}
+/* not launched */
+.mysgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.mys{border:1px dashed #3a3a41;border-radius:var(--r);padding:18px 18px 24px;background:var(--card)}
+.mys:hover{border-color:var(--blue)}
+.mys h3{font-size:24px;margin:8px 0 6px}
+.mys p{color:var(--mute);font-size:14.5px}
+.mimg{position:relative;height:220px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1b2f55,#08090c)}
+.sil{width:74%;height:82%;fill:#2a4272;stroke:#6aa6ff;stroke-width:3;filter:blur(3.5px)}
+.q{position:absolute;inset:0;display:grid;place-items:center;font:800 150px/1 'Bricolage Grotesque';color:#fff;text-shadow:0 0 50px var(--blue),0 0 12px rgba(47,127,238,.8)}
+.nl{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-size:13.5px;font-weight:700;margin-top:14px}
+.nl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+/* memories */
+.mem{columns:3 240px;column-gap:14px}
+.m{break-inside:avoid;margin:0 0 14px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.m img,.m video{display:block;width:100%}
+.mph{display:grid;place-items:center;font-size:34px;position:relative}
+.mph small{position:absolute;left:14px;bottom:12px;font:700 13px 'DM Sans'}
+
+/* v3 */
+header .wrap{width:min(1320px,100% - 40px)}
+.logo{display:flex;align-items:baseline;white-space:nowrap}
+.logo .u{font-size:1.85em;line-height:.8;letter-spacing:-.05em;margin-right:1px}
+.callnow{display:inline-flex;align-items:center;gap:8px;margin-inline:auto;padding:10px 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;white-space:nowrap;transition:transform .2s,background .2s}
+.callnow:hover{background:#5b9bf5;transform:translateY(-1px)}
+@media(max-width:480px){.logo{font-size:18px}.callnow{padding:9px 14px;font-size:14px}}
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hero.hasvid .bgvid{opacity:1}
+.hero.hasvid .topo{display:none}
+.hero.hasvid::after{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.38) 50%,var(--bg))}
+.pv{position:absolute;right:20px;top:90px;z-index:3;padding:9px 16px;font-size:13px;background:rgba(0,0,0,.5)}
+.art{height:200px}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.trip:hover .art img{transform:scale(1.06)}
+.art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 45%,rgba(0,0,0,.7))}
+.tag{z-index:2}
+
+/* v4 */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:var(--bg)}
+.mt{display:flex;gap:34px;width:max-content;align-items:center;animation:mq 32s linear infinite;padding-right:34px}
+.mt span{font:800 clamp(26px,4.5vw,44px) 'Bricolage Grotesque';letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px #5a5a63;white-space:nowrap}
+.mt .bk{width:46px;height:26px;color:var(--blue);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;position:relative}
+.step{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.step b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--blue);font:800 18px 'Bricolage Grotesque';margin-bottom:16px}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{color:var(--mute);font-size:14.5px}
+.faq{max-width:760px;display:grid;gap:12px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 22px;transition:border-color .3s}
+.faq details[open]{border-color:var(--blue)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding-bottom:20px;font-size:15px}
+.trip:hover{box-shadow:0 24px 50px -24px rgba(47,127,238,.55)}
+footer{border-top:1px solid var(--line);padding:56px 0 30px}
+footer .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;align-items:start}
+footer .fg p{margin-top:10px;max-width:300px}
+footer h4{color:var(--text);font:700 15px 'DM Sans';margin-bottom:10px}
+footer .fg a{display:block;padding:4px 0;transition:color .2s}
+footer .fg a:hover{color:var(--blue)}
+footer .copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);transition:transform .25s}
+.wa:hover{transform:scale(1.08)}
+@media(max-width:700px){footer .fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mt{animation:none}}
+
+/* v5 */
+dialog{border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--text);padding:0;width:min(680px,100% - 24px);max-height:90svh;overflow:auto;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+dialog[open]{animation:dg .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes dg{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.dg{position:relative;padding:30px 26px 28px}
+.dg h3{font-size:30px;padding-right:44px;margin-bottom:8px}
+.dg h4{font:700 15px 'DM Sans';color:var(--blue);margin:24px 0 8px}
+.dg ul,.dg ol{padding-left:20px;color:var(--mute);font-size:15px}
+.dg li{margin:4px 0}
+.dg li b{color:var(--text)}
+.dg .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dg .note{color:var(--mute);font-size:13px;margin-top:12px}
+.dx{position:absolute;right:16px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);font-size:24px;line-height:1;cursor:pointer}
+.dx:hover{border-color:var(--blue)}
+.f{display:grid;grid-template-columns:1fr 84px;gap:10px}
+.f input{background:#0b0b0e;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--text);font:inherit;font-size:16px;min-width:0}
+.f input:focus{outline:0;border-color:var(--blue)}
+.f .btn{grid-column:1/-1}
+.mys .btn{margin-top:16px;padding:10px 22px;font-size:14px}
+.host{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.host small{display:block;color:var(--mute)}
+.ava{width:64px;height:64px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:800 30px 'Bricolage Grotesque';position:relative;overflow:hidden;flex:none}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:560px){.dg .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bk" viewBox="0 0 64 36"><circle cx="11" cy="26" r="8"/><circle cx="53" cy="26" r="8"/><path d="M11 26l11-12h18l13 12M22 14l-4-7h-7M40 14l-3-6h-7M28 26l8-12"/></symbol></svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="u">U</span>nmapped<b>On</b></a>
+    <a class="callnow" href="tel:+918965833487" aria-label="Call now"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.4.56 3.5a1 1 0 01-.25 1z"/></svg><span>Call now</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="links">
+      <button data-tab="upcoming">Upcoming trips</button>
+      <button data-tab="india">India trips</button>
+      <button data-tab="intl">International trips</button>
+      <a href="#soon">Coming soon</a>
+      <a href="#memories">Memories</a>
+      <a href="#blogs">Blogs</a>
+      <a href="#about">About us</a>
+    </nav>
+  </div>
+<div class="road"><i id="fill"></i><svg class="bk rider" id="rider" viewBox="0 0 64 36"><use href="#bk"/></svg></div>
+</header>
+
+<main id="top">
+<div class="hero" id="hero">
+  <video id="vid" class="bgvid" src="v≠≠≠≠ideo.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <label class="btn pv">Preview my video<input type="file" accept="video/*" id="vf" hidden></label>
+  <div class="hroad"></div><svg class="bk hbike" viewBox="0 0 64 36" aria-hidden="true"><use href="#bk"/></svg>
+  <svg class="topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-50 620C150 520 260 700 470 600S760 380 960 470 1180 380 1260 330"/>
+    <path d="M-50 560C170 450 280 640 480 540S780 320 970 410 1190 320 1260 270"/>
+    <path d="M-50 500C190 380 300 580 490 480S800 260 980 350 1200 260 1260 210"/>
+    <path d="M-50 440C210 310 320 520 500 420S820 200 990 290 1210 200 1260 150"/>
+    <path d="M-50 680C130 590 240 760 460 660S740 450 950 530 1170 450 1260 400"/>
+    <path d="M-50 380C230 240 340 460 510 360S840 140 1000 230 1220 140 1260 90"/>
+    <path d="M-50 740C110 660 220 800 450 720S720 520 940 590 1160 520 1260 470"/>
+  </svg>
+  <div class="wrap">
+    <span class="pill">Small group trips · Real people · Zero awkwardness</span>
+    <h1>Leave The Map <em>Behind.</em></h1>
+    <p>I plan the trip, take care of the details and travel with you. You bring yourself, a friend, or nobody at all but you’ll leave with a whole new group.</p>
+    <div class="cta">
+      <a class="btn gold" href="#trips" data-tab="upcoming">See upcoming trips</a>
+      <a class="btn" href="https://wa.me/918965833487?text=Hi%20unmappedOn%2C%20I%20want%20to%20know%20more%20about%20your%20trips" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <div class="stats">
+      <div><strong>10–15</strong>people per trip</div>
+      <div><strong>India + World</strong>destinations</div>
+      <div><strong>1 host</strong>with you throughout</div>
+    </div>
+  </div>
+</div>
+
+<section id="trips">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pick your next escape</h2>
+      <p>Every price includes stay, local transport, a trip host and a group that’s ready to have fun.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="upcoming" aria-selected="true">Upcoming trips</button>
+      <button role="tab" data-tab="india" aria-selected="false">India trips</button>
+      <button role="tab" data-tab="intl" aria-selected="false">International trips</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head"><h2>How it works</h2><p>From hello to hitting the road in three simple steps.</p></div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Pick a trip</h3><p>Choose a destination and dates that fit you. Going solo is completely fine.</p></div>
+      <div class="step"><b>2</b><h3>Say hi on WhatsApp</h3><p>Message me directly. I answer your questions and confirm your spot.</p></div>
+      <div class="step"><b>3</b><h3>Pack and ride</h3><p>Meet your group, hit the road and let me handle the rest.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="soon">
+  <div class="wrap">
+    <div class="sec-head"><h2>Coming soon</h2><p>Two new things from the unmappedOn world. Message us to be the first to know.</p></div>
+    <div class="mysgrid">
+      <div class="mys"><div class="mimg"><svg class="sil" viewBox="0 0 200 160"><path d="M60 70h80v50q0 22-40 22t-40-22zM140 80h14q16 0 16 18t-20 16"/><path d="M80 52q-8-10 0-20M100 52q-8-10 0-20M120 52q-8-10 0-20" fill="none"/></svg><b class="q">?</b></div>
+        <span class="nl">Not launched yet</span><h3>Unmapped Garage</h3><p>A cafe for riders and travellers. Coffee, stories and routes. Coming to Bhopal.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/918965833487?text=Hi%20UnmappedOn%2C%20please%20notify%20me%20when%20Unmapped%20Garage%20opens">Notify me</a></div>
+      <div class="mys"><div class="mimg"><svg class="sil" viewBox="0 0 400 160"><path d="M70 20l30 14 30-14 40 20 20 60-28 8-4-28v70H42V80l-4 28-28-8 20-60z"/><path d="M270 22q30 22 60 0l40 20-15 30-17-8v68h-76V64l-17 8-15-30z"/></svg><b class="q">?</b></div>
+        <span class="nl">Not launched yet</span><h3>Unmapped Original</h3><p>Our own biker jackets and T-shirts, made for the road. Drops soon.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/918965833487?text=Hi%20UnmappedOn%2C%20please%20notify%20me%20when%20Unmapped%20Original%20drops">Notify me</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="memories">
+  <div class="wrap">
+    <div class="sec-head"><h2>Happy memories</h2><p>Photos and vlogs from our trips, shared by the people who were there.</p></div>
+    <div class="mem" id="mem"></div>
+    <label class="btn" style="margin-top:26px">Add photos or vlogs from my PC<input type="file" id="mf" multiple accept="image/*,video/*" hidden></label>
+  </div>
+</section>
+
+<section id="blogs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Stories and guides</h2>
+      <p>Honest tips from the road. Real trips, real mistakes, real favourites.</p>
+    </div>
+    <div class="posts">
+      <article class="post"><small>Solo travel</small><h3>How to join a group trip when you know nobody</h3><p>What the first evening feels like, and why it’s easier than you think.</p><b>Read story</b></article>
+      <article class="post"><small>Packing</small><h3>The 10-item packing list for any mountain trip</h3><p>Pack light, stay warm and skip the stuff you’ll never use.</p><b>Read story</b></article>
+      <article class="post"><small>Budget</small><h3>Plan a trip under ₹20,000 without feeling broke</h3><p>Where to save, where to spend and what to skip.</p><b>Read story</b></article>
+    </div>
+  </div>
+</section>
+
+<section id="safe">
+  <div class="wrap">
+    <div class="sec-head"><h2>Travel with confidence</h2><p>What you can expect before and during every trip.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Small groups</h3><p>Fewer people means real conversations and a safer, calmer trip.</p></div>
+      <div class="step"><h3>Host throughout</h3><p>I’m with the group from the first day to the last.</p></div>
+      <div class="step"><h3>Emergency contact</h3><p>You get my number and your trip details before we leave.</p></div>
+      <div class="step"><h3>Clear policies</h3><p>Booking, cancellation and refund rules are shared before you pay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Questions, answered</h2><p>Still unsure? Message me and I’ll reply personally.</p></div>
+    <div class="faq">
+      <details><summary>Can I join if I don’t know anyone?</summary><p>Yes. Most of our travellers come alone. Groups are small, and I help everyone get comfortable on day one.</p></details>
+      <details><summary>What is included in the price?</summary><p>Stay, local transport and your trip host. Exact details are listed for each trip, and I’ll share them on WhatsApp.</p></details>
+      <details><summary>How do I book a spot?</summary><p>Tap “Join this trip” on any trip card or message me on WhatsApp. I’ll confirm availability and share the next steps.</p></details>
+      <details><summary>Can I bring my friends?</summary><p>Absolutely. Friend groups are welcome, and you’ll still meet new people along the way.</p></details>
+      <details><summary>Can you plan a custom trip for my group?</summary><p>Yes. Tell me where you want to go and how many of you there are, and I’ll plan it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="host"><div class="ava"><span>U</span><img src="images/host.jpg" alt="Your host" onerror="this.remove()"></div><div><b>Your host and guide</b><small>Planner, guide and friend on every trip</small></div></div>
+      <h2 style="font-size:clamp(30px,5vw,46px);margin-bottom:18px">Travel is better with people</h2>
+      <p>unmappedOn started with one idea: the best trips aren’t about places, they’re about who you share them with. I’m a travel planner, a guide and, by the end of the trip, usually a friend.</p>
+      <p>I bring together solo travellers and friend groups, handle the plans and stay with you on the ground, so the only thing left to do is enjoy it.</p>
+      <a class="btn gold" href="#contact">Plan a trip with me</a>
+    </div>
+    <div class="vals">
+      <div><h3>Meet your people</h3><p>Small groups, matched by vibe, with icebreakers that don’t feel forced.</p></div>
+      <div><h3>No stress planning</h3><p>Stay, transport and activities are sorted before you pack.</p></div>
+      <div><h3>A host who’s there</h3><p>One person with you from the first hello to the last goodbye.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Ready to get unmapped?</h2>
+      <p>Tell me where you want to go, or ask for ideas. I reply personally.</p>
+      <a class="num" href="tel:+918965833487">+91 8965833487</a>
+      <div class="cta">
+        <a class="btn gold" href="tel:+918965833487">Call now</a>
+        <a class="btn" href="https://wa.me/918965833487?text=Hi%20unmappedOn%2C%20I%20want%20to%20plan%20a%20trip" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://www.instagram.com/unmapped.on?cnvx=ZHNtZzV6cTltdGdr&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fg">
+    <div><div class="logo"><span class="u">U</span>nmapped<b>On</b></div><p>Group trips for people who’d rather be there. Hosted by your guide and friend.</p></div>
+    <div><h4>Explore</h4><a href="#trips">Trips</a><a href="#soon">Coming soon</a><a href="#memories">Memories</a><a href="#blogs">Blogs</a><a href="#" id="pol">Policies</a></div>
+    <div><h4>Talk to us</h4><a href="tel:+918965833487">+91 8965833487</a><a href="https://wa.me/918965833487" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/unmapped.on?cnvx=ZHNtZzV6cTltdGdr&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+  <div class="wrap copy"><span>© 2026 UnmappedOn. All rights reserved.</span><span>Ride on.</span></div>
+</footer>
+<a class="wa" href="https://wa.me/918965833487?text=Hi%20UnmappedOn%2C%20I%20want%20to%20know%20more" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5 13.6c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-3-1.2-4.9-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.8 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+// ---- EDIT YOUR TRIPS HERE ----
+var PHONE = "918965833487"; // country code + number, no + or spaces
+var TRIPS = [
+  {name:"Kutch, Gujarat", img:"images/Kutchpic.jpg", start:"Bhuj", level:"Easy", plan:["Arrive in Bhuj, meet the group and settle in","Bhuj sights and handicraft villages","The white salt desert at sunset","Kala Dungar viewpoint and Mandvi beach","Breakfast, farewell and departure"], exc:["Travel to Bhuj","Lunch and dinner","Entry fees","Personal expenses"], where:"Gujarat", type:"india", up:true, date:"March 2027", days:"5 days", price:"₹11,999", blurb:"The white salt desert, handicraft villages and sunsets that go on forever.", c:["#1d3b4a","#47d1bd"]},
+  {name:"Manali", img:"images/manalipic.jpg", start:"Manali", level:"Easy to moderate", plan:["Arrive in Manali and settle in","Old Manali and Hadimba Temple","Solang Valley","Day trip towards Sissu and Atal Tunnel","Naggar village and cafes","Breakfast, farewell and departure"], exc:["Travel to Manali","Lunch and dinner","Adventure activity fees","Personal expenses"], where:"Himachal Pradesh", type:"india", up:true, date:"July 2027", days:"6 days", price:"₹13,999", blurb:"Green valleys, riverside camps and mountain roads made for wandering.", c:["#1b2f55","#5b9bf5"]},
+  {name:"Bhutan", img:"images/Bhutanpic.jpeg", start:"Paro", level:"Moderate (Tiger's Nest hike)", plan:["Arrive in Paro and meet the group","Paro sightseeing","Drive to Thimphu","Thimphu city day","Dochula Pass and Punakha Dzong","Return to Paro","Tiger's Nest hike","Breakfast, farewell and departure"], exc:["Flights to Paro","Lunch and dinner","Entry fees and permits","Personal expenses"], where:"Bhutan", type:"intl", up:true, date:"March 2027", days:"8 days", price:"₹54,999", blurb:"Cliffside monasteries, quiet valleys and the Tiger's Nest hike with your new crew.", c:["#2a2350","#9db8ff"]}
+];
+var tab="upcoming", grid=document.getElementById("grid");
+function art(c,img){return '<div class="art" style="background:linear-gradient(135deg,'+c[0]+',#050505 85%)">'+(img?'<img src="'+img+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="tag" style="color:'+c[1]+'">__T__</span></div>'}
+function render(){
+  var list=TRIPS.filter(function(t){return tab==="upcoming"?t.up:t.type===tab});
+  grid.innerHTML=list.map(function(t,i){
+    var msg=encodeURIComponent("Hi unmappedOn, I’m interested in the "+t.name+" trip ("+t.date+").");
+    return '<article class="trip" style="animation-delay:'+(i*70)+'ms">'+art(t.c,t.img).replace("__T__",t.where)+
+    '<div class="body"><h3>'+t.name+'</h3><div class="meta"><span>'+t.date+'</span><span>'+t.days+'</span></div><p>'+t.blurb+'</p>'+
+    '<div class="foot"><div class="price">'+t.price+'<small>per person</small></div><button class="btn gold" data-i="'+TRIPS.indexOf(t)+'">View details</button></div></div></article>';
+  }).join("")||'<p style="color:var(--mute)">No trips here yet. Message us and we’ll plan one.</p>';
+}
+function setTab(t){
+  tab=t;
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===t)});
+  render();
+}
+document.querySelectorAll("[data-tab]").forEach(function(el){
+  el.addEventListener("click",function(e){
+    setTab(el.dataset.tab);
+    if(el.tagName==="BUTTON"&&!el.closest(".tabs")||el.tagName==="A"){e.preventDefault();go(document.getElementById("trips"))}
+    closeMenu();
+  });
+});
+var burger=document.getElementById("burger"), links=document.getElementById("links");
+function closeMenu(){links.classList.remove("open");burger.classList.remove("open");burger.setAttribute("aria-expanded","false")}
+burger.addEventListener("click",function(){var o=links.classList.toggle("open");burger.classList.toggle("open",o);burger.setAttribute("aria-expanded",o)});
+links.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMenu)});
+render();
+// ---- memories (add real photos: {cap:"Bhutan",h:260,src:"images/bhutan1.jpg"}) ----
+var MEM=[{cap:"Your trip photo",h:230,c:["#1b2f55","#2f7fee"],i:"📷"},{cap:"Group sunset",h:300,c:["#2a2350","#5b9bf5"],i:"📷"},{cap:"Trip vlog",h:210,c:["#12424a","#47d1bd"],i:"▶"},{cap:"Road day",h:280,c:["#1d3b4a","#2f7fee"],i:"📷"},{cap:"First night together",h:240,c:["#243049","#9db8ff"],i:"📷"},{cap:"Summit smiles",h:300,c:["#1b2f55","#47d1bd"],i:"📷"}];
+var mem=document.getElementById("mem");
+MEM.forEach(function(m){mem.insertAdjacentHTML("beforeend",'<figure class="m">'+(m.src?'<img src="'+m.src+'" alt="'+m.cap+'" loading="lazy">':'<div class="mph" style="height:'+m.h+'px;background:linear-gradient(150deg,'+m.c[0]+',#07080c)">'+m.i+'<small>'+m.cap+'</small></div>')+'</figure>')});
+document.getElementById("mf").addEventListener("change",function(e){Array.from(e.target.files).forEach(function(f){var u=URL.createObjectURL(f),g=document.createElement("figure");g.className="m";g.innerHTML=f.type.indexOf("video")===0?'<video src="'+u+'" controls playsinline></video>':'<img src="'+u+'" alt="Trip memory">';mem.prepend(g)})});
+// ---- video ----
+var vid=document.getElementById("vid"),hero=document.getElementById("hero");
+vid.addEventListener("loadeddata",function(){hero.classList.add("hasvid");vid.play().catch(function(){})});
+document.getElementById("vf").addEventListener("change",function(e){var f=e.target.files[0];if(f){vid.src=URL.createObjectURL(f);vid.load()}});
+// ---- smooth scroll ----
+var lenis=null;
+if(window.Lenis&&!matchMedia("(prefers-reduced-motion:reduce)").matches){lenis=new Lenis({lerp:.085});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}
+function go(el){if(lenis)lenis.scrollTo(el,{offset:-76});else el.scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var h=a.getAttribute("href");if(e.defaultPrevented||h.length<2)return;var t=document.querySelector(h);if(t){e.preventDefault();go(t)}})});
+// ---- scroll reveal, bike progress, parallax ----
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12}):null;
+document.querySelectorAll(".sec-head,.tabs,.mys,.post,.vals>div,.about>div,.contact,.step,.faq details,.m").forEach(function(el){el.classList.add("rv");el.style.transitionDelay=(Array.prototype.indexOf.call(el.parentNode.children,el)%3*90)+"ms,"+(Array.prototype.indexOf.call(el.parentNode.children,el)%3*90)+"ms,0s,0s,0s";if(io)io.observe(el);else el.classList.add("in")});
+var fill=document.getElementById("fill"),rider=document.getElementById("rider"),topo=document.querySelector(".topo");
+function upd(){var h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,scrollY/h):0;fill.style.width=p*100+"%";rider.style.transform="translateX("+p*(innerWidth-34)+"px)";if(scrollY<innerHeight*1.2)topo.style.transform="translateY("+scrollY*.18+"px)"}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+
+// ---- trip details, booking, policies ----
+var INC=["Shared stay","Local transport during the trip","Trip host with you throughout","Group activities and plans"];
+var BOOK="Pay a small advance to confirm your seat. Payment details are shared on WhatsApp.";
+var CANCEL="Refund rules are shared in writing before you pay.";
+var dlg=document.createElement("dialog");dlg.setAttribute("data-lenis-prevent","");document.body.appendChild(dlg);
+function li(a){return a.map(function(x){return "<li>"+x+"</li>"}).join("")}
+function openDlg(h){dlg.innerHTML='<div class="dg"><button class="dx" aria-label="Close" onclick="dlg.close()">×</button>'+h+'</div>';dlg.showModal();dlg.scrollTop=0;if(lenis)lenis.stop()}
+dlg.addEventListener("close",function(){if(lenis)lenis.start()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+function openTrip(i){var t=TRIPS[i];
+  openDlg('<h3>'+t.name+'</h3><div class="meta"><span>'+t.date+'</span><span>'+t.days+'</span><span>'+t.price+' per person</span></div><h4>Day by day</h4><ol>'+li(t.plan)+'</ol><div class="cols"><div><h4>Included</h4><ul>'+li(INC)+'</ul></div><div><h4>Not included</h4><ul>'+li(t.exc)+'</ul></div></div><h4>Good to know</h4><ul><li><b>Starts at:</b> '+t.start+'</li><li><b>Difficulty:</b> '+t.level+'</li><li><b>Booking:</b> '+BOOK+'</li><li><b>Cancellation:</b> '+CANCEL+'</li></ul><h4>Reserve your spot</h4><form class="f" id="bf"><input name="n" placeholder="Your name" required autocomplete="name"><input name="p" type="number" min="1" max="12" value="1" aria-label="Number of people"><button class="btn gold" type="submit">Book on WhatsApp</button></form><p class="note">Plans can change slightly with weather and road conditions. We confirm everything on WhatsApp.</p>');
+  document.getElementById("bf").onsubmit=function(e){e.preventDefault();var f=e.target;window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi UnmappedOn, I’m "+f.n.value+". I want to book the "+t.name+" trip ("+t.date+") for "+f.p.value+" person(s)."),"_blank")}}
+grid.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)openTrip(+b.dataset.i)});
+document.getElementById("pol").addEventListener("click",function(e){e.preventDefault();openDlg('<h3>Policies</h3><h4>Booking</h4><ul><li>Your seat is confirmed after you pay the advance.</li></ul><h4>Cancellation and refunds</h4><ul><li>'+CANCEL+'</li></ul><h4>Safety</h4><ul><li>Please follow your host’s instructions during the trip.</li><li>Plans can change due to weather or road conditions.</li></ul><h4>Privacy</h4><ul><li>We use your name and phone number only to plan your trip and contact you. We never sell your details.</li></ul>')});
+</script>
+</body>
+</html>
