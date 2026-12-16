@@ -1,0 +1,105 @@
+[
+  {
+    "name": "Kutch, Gujarat",
+    "slug": "kutch",
+    "where": "Gujarat",
+    "type": "india",
+    "upcoming": true,
+    "date": "March 2027",
+    "days": "5 days",
+    "price": "₹11,999",
+    "blurb": "The white salt desert, handicraft villages and sunsets that go on forever.",
+    "image": "images/kutch.jpg",
+    "start": "Bhuj",
+    "level": "Easy",
+    "plan": [
+      "Arrive in Bhuj, meet the group and settle in",
+      "Bhuj sights and handicraft villages",
+      "The white salt desert at sunset",
+      "Kala Dungar viewpoint and Mandvi beach",
+      "Breakfast, farewell and departure"
+    ],
+    "included": [
+      "Shared stay",
+      "Local transport during the trip",
+      "Trip host with you throughout",
+      "Group activities and plans"
+    ],
+    "excluded": [
+      "Travel to Bhuj",
+      "Lunch and dinner",
+      "Entry fees",
+      "Personal expenses"
+    ]
+  },
+  {
+    "name": "Manali",
+    "slug": "manali",
+    "where": "Himachal Pradesh",
+    "type": "india",
+    "upcoming": true,
+    "date": "July 2027",
+    "days": "6 days",
+    "price": "₹13,999",
+    "blurb": "Green valleys, riverside camps and mountain roads made for wandering.",
+    "image": "images/manali.jpg",
+    "start": "Manali",
+    "level": "Easy to moderate",
+    "plan": [
+      "Arrive in Manali and settle in",
+      "Old Manali and Hadimba Temple",
+      "Solang Valley",
+      "Day trip towards Sissu and Atal Tunnel",
+      "Naggar village and cafes",
+      "Breakfast, farewell and departure"
+    ],
+    "included": [
+      "Shared stay",
+      "Local transport during the trip",
+      "Trip host with you throughout",
+      "Group activities and plans"
+    ],
+    "excluded": [
+      "Travel to Manali",
+      "Lunch and dinner",
+      "Adventure activity fees",
+      "Personal expenses"
+    ]
+  },
+  {
+    "name": "Bhutan",
+    "slug": "bhutan",
+    "where": "Bhutan",
+    "type": "intl",
+    "upcoming": true,
+    "date": "March 2027",
+    "days": "8 days",
+    "price": "₹54,999",
+    "blurb": "Cliffside monasteries, quiet valleys and the Tiger's Nest hike with your new crew.",
+    "image": "images/bhutan.jpg",
+    "start": "Paro",
+    "level": "Moderate (Tiger's Nest hike)",
+    "plan": [
+      "Arrive in Paro and meet the group",
+      "Paro sightseeing",
+      "Drive to Thimphu",
+      "Thimphu city day",
+      "Dochula Pass and Punakha Dzong",
+      "Return to Paro",
+      "Tiger's Nest hike",
+      "Breakfast, farewell and departure"
+    ],
+    "included": [
+      "Shared stay",
+      "Local transport during the trip",
+      "Trip host with you throughout",
+      "Group activities and plans"
+    ],
+    "excluded": [
+      "Flights to Paro",
+      "Lunch and dinner",
+      "Entry fees and permits",
+      "Personal expenses"
+    ]
+  }
+]
