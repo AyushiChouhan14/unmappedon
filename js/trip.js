@@ -1,6 +1,13 @@
 /* Trip detail pages — nav, scroll progress, policies */
 var CANCEL = "Refund rules are shared in writing before you pay.";
 
+var saveData = navigator.connection && navigator.connection.saveData;
+var reduceMotion = matchMedia("(prefers-reduced-motion:reduce)").matches;
+var coarsePointer = matchMedia("(pointer:coarse)").matches;
+var narrowView = matchMedia("(max-width:768px)").matches;
+var liteMode = !!(saveData || reduceMotion || (coarsePointer && narrowView));
+if (liteMode) document.documentElement.classList.add("lite");
+
 var burger = document.getElementById("burger");
 var links = document.getElementById("links");
 
@@ -23,12 +30,21 @@ document.addEventListener("keydown", function (e) {
 });
 
 var lenis = null;
-if (window.Lenis && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+function startLenis() {
+  if (!window.Lenis || reduceMotion || liteMode || narrowView) return;
   lenis = new Lenis({ lerp: 0.085 });
   (function raf(t) {
     lenis.raf(t);
     requestAnimationFrame(raf);
   })(0);
+}
+if (!reduceMotion && !liteMode && !narrowView) {
+  var lenisScript = document.createElement("script");
+  lenisScript.src =
+    "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js";
+  lenisScript.defer = true;
+  lenisScript.onload = startLenis;
+  document.head.appendChild(lenisScript);
 }
 
 var fill = document.getElementById("fill");
@@ -75,9 +91,9 @@ if (pol) {
     e.preventDefault();
     openDlg(
       "Policies",
-      "<h4>Booking</h4><ul><li>Your seat is confirmed after you pay the advance.</li></ul><h4>Cancellation and refunds</h4><ul><li>" +
+      '<h2 class="dg-h">Booking</h2><ul><li>Your seat is confirmed after you pay the advance.</li></ul><h2 class="dg-h">Cancellation and refunds</h2><ul><li>' +
         CANCEL +
-        "</li></ul><h4>Safety</h4><ul><li>Please follow your host’s instructions during the trip.</li><li>Plans can change due to weather or road conditions.</li></ul><h4>Privacy</h4><ul><li>We use your name and phone number only to plan your trip and contact you. We never sell your details.</li></ul>"
+        '</li></ul><h2 class="dg-h">Safety</h2><ul><li>Please follow your host’s instructions during the trip.</li><li>Plans can change due to weather or road conditions.</li></ul><h2 class="dg-h">Privacy</h2><ul><li>We use your name and phone number only to plan your trip and contact you. We never sell your details.</li></ul>'
     );
   });
 }

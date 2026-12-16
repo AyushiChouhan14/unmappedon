@@ -18,6 +18,11 @@ const COLORS = {
   manali: ["#1b2f55", "#5b9bf5"],
   bhutan: ["#2a2350", "#9db8ff"],
 };
+const IMG_SIZE = {
+  kutch: [750, 450],
+  manali: [1024, 768],
+  bhutan: [1080, 720],
+};
 
 function esc(s) {
   return String(s)
@@ -40,6 +45,7 @@ function imgPath(t) {
 function page(t) {
   var c = COLORS[t.slug] || ["#1b2f55", "#2f7fee"];
   var img = imgPath(t);
+  var size = IMG_SIZE[t.slug] || [1200, 800];
   var wa = `https://wa.me/${PHONE}?text=${waMsg(t)}`;
   var title = `${t.name} – ${t.date} | UnmappedOn`;
   var desc = `${t.blurb} ${t.days}, from ${t.price} per person. Starts in ${t.start}. Group trip with UnmappedOn.`;
@@ -72,6 +78,7 @@ function page(t) {
 <meta property="og:image" content="${esc(img)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -100,7 +107,7 @@ function page(t) {
 
 <main id="content" tabindex="-1">
   <div class="trip-hero" style="--trip-a:${c[0]};--trip-b:${c[1]}">
-    <img class="trip-hero-img" src="${esc(img)}" alt="${esc(t.name)}" width="1600" height="900" fetchpriority="high" onerror="this.remove()">
+    <img class="trip-hero-img" src="${esc(img)}" alt="${esc(t.name)}" width="${size[0]}" height="${size[1]}" fetchpriority="high" decoding="async" onerror="this.remove()">
     <div class="trip-hero-shade"></div>
     <div class="wrap trip-hero-copy">
       <a class="trip-back" href="/#trips">← All trips</a>
@@ -218,23 +225,22 @@ function page(t) {
   </svg>
   <div class="wrap fg">
     <div><div class="logo"><span class="u">U</span>nmapped<b>On</b></div><p>Group trips for people who’d rather be there. Hosted by your guide and friend.</p></div>
-    <div><h4>Explore</h4><a href="/#trips">Trips</a><a href="/#soon">Coming soon</a><a href="/#memories">Memories</a><a href="/#blogs">Blogs</a><a href="#" id="pol">Policies</a></div>
-    <div><h4>Talk to us</h4><a href="tel:+${PHONE}">+91 8965833487</a><a href="https://wa.me/${PHONE}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/unmapped.on?cnvx=ZHNtZzV6cTltdGdr&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a></div>
+    <div><h2 class="foot-h">Explore</h2><a href="/#trips">Trips</a><a href="/#soon">Coming soon</a><a href="/#memories">Memories</a><a href="/#blogs">Blogs</a><a href="#" id="pol">Policies</a></div>
+    <div><h2 class="foot-h">Talk to us</h2><a href="tel:+${PHONE}">+91 8965833487</a><a href="https://wa.me/${PHONE}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/unmapped.on?cnvx=ZHNtZzV6cTltdGdr&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a></div>
   </div>
   <div class="wrap copy"><span>© 2026 UnmappedOn. All rights reserved.</span><span>Ride on.</span></div>
 </footer>
 
-<div class="trip-sticky" aria-hidden="false">
+<div class="trip-sticky">
   <div class="trip-sticky-inner">
     <div class="trip-sticky-meta"><strong>${esc(t.price)}</strong><span>${esc(t.date)}</span></div>
     <a class="btn gold" href="${wa}" target="_blank" rel="noopener">Book on WhatsApp</a>
   </div>
 </div>
 
-<a class="wa" href="${wa}" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5 13.6c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-3-1.2-4.9-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.8 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
+<a class="wa" href="${wa}" target="_blank" rel="noopener" aria-label="Book ${esc(t.name)} on WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5 13.6c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-3-1.2-4.9-4.2-5.1-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.8 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="/js/trip.js"></script>
+<script src="/js/trip.js" defer></script>
 </body>
 </html>
 `;

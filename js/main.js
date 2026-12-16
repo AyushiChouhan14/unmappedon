@@ -11,8 +11,20 @@ var COLORS = {
   bhutan: ["#2a2350", "#9db8ff"]
 };
 var DEFAULT_COLORS = ["#1b2f55", "#2f7fee"];
+var IMG_SIZE = {
+  kutch: [750, 450],
+  manali: [1024, 768],
+  bhutan: [1080, 720]
+};
 
 var CANCEL = "Refund rules are shared in writing before you pay.";
+
+var saveData = navigator.connection && navigator.connection.saveData;
+var reduceMotion = matchMedia("(prefers-reduced-motion:reduce)").matches;
+var coarsePointer = matchMedia("(pointer:coarse)").matches;
+var narrowView = matchMedia("(max-width:768px)").matches;
+var liteMode = !!(saveData || reduceMotion || (coarsePointer && narrowView));
+if (liteMode) document.documentElement.classList.add("lite");
 
 var ICON_PHOTO =
   '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.2-2h5.6L16 6"/></svg>';
@@ -27,13 +39,22 @@ function colorsFor(t) {
   return COLORS[t.slug] || DEFAULT_COLORS;
 }
 
-function art(c, img) {
+function art(c, img, slug, name) {
+  var size = IMG_SIZE[slug] || [800, 500];
   return (
     '<div class="art" style="background:linear-gradient(135deg,' +
     c[0] +
     ',#050505 85%)">' +
     (img
-      ? '<img src="' + img + '" alt="" loading="lazy" onerror="this.remove()">'
+      ? '<img src="' +
+        img +
+        '" alt="' +
+        name +
+        '" width="' +
+        size[0] +
+        '" height="' +
+        size[1] +
+        '" loading="lazy" decoding="async" onerror="this.remove()">'
       : "") +
     "</div>"
   );
@@ -51,7 +72,7 @@ function render() {
           '<article class="trip" style="animation-delay:' +
           i * 70 +
           'ms">' +
-          art(c, t.image) +
+          art(c, t.image, t.slug, t.name) +
           '<div class="perf" aria-hidden="true"><span class="dash"></span></div>' +
           '<div class="body">' +
           '<span class="stamp">' +
@@ -69,7 +90,9 @@ function render() {
           t.price +
           '<small>per person</small></div><a class="btn gold" href="/trips/' +
           t.slug +
-          '.html">View details</a></div></div></article>'
+          '.html" aria-label="View details for ' +
+          t.name +
+          '">View details</a></div></div></article>'
         );
       })
       .join("") ||
@@ -165,7 +188,11 @@ function renderMemories(MEM) {
             m.src +
             '" alt="' +
             m.cap +
-            '" loading="lazy">'
+            '" width="' +
+            (m.w || 400) +
+            '" height="' +
+            (m.h || 500) +
+            '" loading="lazy" decoding="async">'
           : '<div class="mph" style="height:' +
             m.h +
             "px;background:linear-gradient(150deg," +
@@ -183,9 +210,10 @@ function renderMemories(MEM) {
 // ---- video ----
 var vid = document.getElementById("vid");
 var hero = document.getElementById("hero");
-var saveData = navigator.connection && navigator.connection.saveData;
-var reduceMotion = matchMedia("(prefers-reduced-motion:reduce)").matches;
-if (saveData || reduceMotion) {
+var slowNet =
+  navigator.connection &&
+  /2g/.test(navigator.connection.effectiveType || "");
+if (saveData || reduceMotion || slowNet) {
   // Poster only — do not load the video file
   hero.classList.add("hasvid");
 } else {
@@ -196,18 +224,27 @@ if (saveData || reduceMotion) {
   });
 }
 
-// ---- smooth scroll ----
+// ---- smooth scroll (Lenis only on capable desktop; native fallback elsewhere) ----
 var lenis = null;
-if (window.Lenis && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+function go(el) {
+  if (lenis) lenis.scrollTo(el, { offset: -76 });
+  else el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+}
+function startLenis() {
+  if (!window.Lenis || reduceMotion || liteMode || narrowView) return;
   lenis = new Lenis({ lerp: 0.085 });
   (function raf(t) {
     lenis.raf(t);
     requestAnimationFrame(raf);
   })(0);
 }
-function go(el) {
-  if (lenis) lenis.scrollTo(el, { offset: -76 });
-  else el.scrollIntoView({ behavior: "smooth" });
+if (!reduceMotion && !liteMode && !narrowView) {
+  var lenisScript = document.createElement("script");
+  lenisScript.src =
+    "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js";
+  lenisScript.defer = true;
+  lenisScript.onload = startLenis;
+  document.head.appendChild(lenisScript);
 }
 document.querySelectorAll('a[href^="#"]').forEach(function (a) {
   a.addEventListener("click", function (e) {
@@ -373,9 +410,9 @@ document.getElementById("pol").addEventListener("click", function (e) {
   e.preventDefault();
   openDlg(
     "Policies",
-    "<h4>Booking</h4><ul><li>Your seat is confirmed after you pay the advance.</li></ul><h4>Cancellation and refunds</h4><ul><li>" +
+    '<h2 class="dg-h">Booking</h2><ul><li>Your seat is confirmed after you pay the advance.</li></ul><h2 class="dg-h">Cancellation and refunds</h2><ul><li>' +
       CANCEL +
-      "</li></ul><h4>Safety</h4><ul><li>Please follow your host’s instructions during the trip.</li><li>Plans can change due to weather or road conditions.</li></ul><h4>Privacy</h4><ul><li>We use your name and phone number only to plan your trip and contact you. We never sell your details.</li></ul>"
+      '</li></ul><h2 class="dg-h">Safety</h2><ul><li>Please follow your host’s instructions during the trip.</li><li>Plans can change due to weather or road conditions.</li></ul><h2 class="dg-h">Privacy</h2><ul><li>We use your name and phone number only to plan your trip and contact you. We never sell your details.</li></ul>'
   );
 });
 
