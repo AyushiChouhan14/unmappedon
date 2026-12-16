@@ -2,49 +2,18 @@
 
 **Leave The Map Behind.**
 
-UnmappedOn is a real group-travel brand run by one host from **Bhopal, India**. The idea is simple: plan the trip, handle the details, and travel with the group so people can show up solo or with friends and leave with a crew.
-
-This repo is the marketing website for that brand — a single-page site with upcoming trips, WhatsApp booking, memories, FAQs, and contact links.
+UnmappedOn is a real group-travel brand run by one host from **Bhopal, India**. This repo is the marketing website: home page, trip detail pages, WhatsApp booking, and contact links.
 
 **Instagram:** [instagram.com/unmapped.on](https://www.instagram.com/unmapped.on)
 
 ---
 
-## What this website does
+## What the site does
 
-The site (`index.html`) is a one-page landing experience that:
-
-- Shows **upcoming / India / international** trips
-- Lets visitors open trip details and start a booking chat on **WhatsApp**
-- Links to **call**, **WhatsApp**, and **Instagram**
-- Highlights **coming soon** ideas (Unmapped Garage, Unmapped Original)
-- Shows a **memories** gallery and short blog-style cards
-- Answers common questions in an FAQ
-
-There is no backend or database. Everything lives in `index.html` plus files in `images/` and `video/`.
-
----
-
-## What makes it different
-
-| Typical travel site | UnmappedOn |
-| --- | --- |
-| Agency / many guides | One host with you on every trip |
-| Book online, talk later | Direct WhatsApp and phone |
-| Big groups | Small groups (about 10–15 people) |
-| Place-first | People-first — solo travellers are welcome |
-
----
-
-## Current trips
-
-| Trip | When | Length | Notes |
-| --- | --- | --- | --- |
-| **Kutch, Gujarat** | March 2027 | 5 days | White salt desert, villages, sunsets |
-| **Manali** | July 2027 | 6 days | Valleys, Solang, mountain roads |
-| **Bhutan** | March 2027 | 8 days | Paro, Thimphu, Tiger’s Nest hike |
-
-Prices and day plans live in the trip data inside `index.html` (see “How to update trips” below).
+- Home page with trips, how it works, coming soon, memories, blogs, FAQ, about, and contact
+- One page per trip under `trips/` (Kutch, Manali, Bhutan) with itinerary and WhatsApp booking
+- Direct **call**, **WhatsApp**, and **Instagram** links
+- No backend — static HTML, CSS, and JavaScript
 
 ---
 
@@ -52,90 +21,81 @@ Prices and day plans live in the trip data inside `index.html` (see “How to up
 
 ```
 UnmappedOn/
-├── index.html          # The whole website (HTML + CSS + JS)
-├── images/             # Trip photos and host photo
-│   ├── Kutchpic.jpg
-│   ├── manalipic.jpg
-│   ├── Bhutanpic.jpeg
-│   └── host.jpg        # optional host photo
-├── video/              # Hero / promo video
-│   └── My Movie.mp4
-└── README.md           # This file
+├── index.html              # Home page
+├── css/style.css           # Design system and all styles
+├── js/
+│   ├── main.js             # Home page (trips, memories, scroll, Lenis)
+│   └── trip.js             # Trip detail pages (nav, policies)
+├── data/
+│   ├── trips.json          # Trip cards and detail content
+│   └── memories.json       # Memories gallery items
+├── trips/                  # Generated trip pages
+│   ├── kutch.html
+│   ├── manali.html
+│   └── bhutan.html
+├── scripts/build-trips.mjs # Builds trips/*.html from trips.json
+├── images/                 # Trip photos (+ optional host.jpg)
+├── video/
+│   ├── hero.mp4            # Hero background video
+│   └── hero-poster.jpg     # Poster while video loads
+└── .cursor/rules/          # Brand and coding rules for Cursor
 ```
 
 ---
 
-## How to run it locally (Live Server)
+## How to run it locally
 
-You do **not** need Node, npm, or a build step.
+You do **not** need a build step to preview the site.
 
-### Option A — VS Code / Cursor Live Server (easiest)
+1. Open this folder in Cursor or VS Code.
+2. Use **Live Server** (or any static server) on the project root.
+3. Open `index.html` — usually `http://127.0.0.1:5500`.
 
-1. Open this folder in VS Code or Cursor.
-2. Install the **Live Server** extension if you don’t have it.
-3. Right-click `index.html` → **Open with Live Server**.
-4. Your browser opens a local preview (usually something like `http://127.0.0.1:5500`).
-
-### Option B — Open the file directly
-
-Double-click `index.html` to open it in a browser. Live Server is better for testing links and video, but a direct open works for a quick look.
+Root-relative paths on trip pages (`/css/…`, `/trips/…`) work when the site is served from the project root (Live Server, Netlify, GitHub Pages). Opening files via `file://` will break those links.
 
 ---
 
 ## How to update content
 
-### Update trips
+### Trips — `data/trips.json`
 
-Trips are defined in a JavaScript array near the bottom of `index.html`, in a variable called `TRIPS` (look for the comment / `var` near the phone number).
+Each trip needs: `name`, `slug`, `where`, `type` (`india` or `intl`), `upcoming`, `date`, `days`, `price`, `blurb`, `image`, `start`, `level`, `plan`, `included`, `excluded`.
 
-Each trip has fields like:
+- **Edit a trip:** change fields in `data/trips.json`, save.
+- **Add a trip:** copy an object, set a unique `slug`, add `images/{slug}.jpg`, then rebuild trip pages (below).
+- **Remove a trip:** delete its object from the JSON and delete `trips/{slug}.html` if it exists.
 
-- `name`, `date`, `days`, `price`, `blurb`
-- `img` — path to a photo in `images/`
-- `type` — `"india"` or `"intl"`
-- `up` — `true` if it should show under **Upcoming trips**
-- `plan` — day-by-day list
-- `exc` — what’s not included
+After changing trip content that appears on detail pages, regenerate:
 
-**To change a trip:** edit those fields and save.  
-**To add a trip:** copy an existing trip object, paste a new one into the array, and fill in the new details.  
-**To remove a trip:** delete that whole object from the array (watch the commas).
+```bash
+node scripts/build-trips.mjs
+```
 
-### Update photos
+Run this whenever you add or edit a trip’s detail content so `trips/*.html` stays in sync. The home page reads `trips.json` directly, so card text updates without rebuilding — but the dedicated trip pages do not.
 
-1. Put your image file in the `images/` folder (e.g. `images/new-trip.jpg`).
-2. Point the trip’s `img` field to that path, e.g. `"images/new-trip.jpg"`.
-3. Optional host photo: save as `images/host.jpg` (the About section already looks for it).
+### Memories — `data/memories.json`
 
-Tip: use JPG/JPEG/WebP, keep files reasonably sized so the page stays fast.
+Placeholder cards use `cap`, `h`, `c` (colours), and `icon`. To show a real photo, add `"src": "images/your-photo.jpg"` (and optional `"w"` / `"h"`).
 
-### Update the video
+### Host photo
 
-1. Put your video in the `video/` folder (or replace the existing file).
-2. In `index.html`, find the hero `<video>` tag (`id="vid"`) and set `src` to your file path, for example:
+Optional: save `images/host.jpg`. If it is missing, About shows the blue circle with a **U** — no broken image.
 
-   ```html
-   <video id="vid" class="bgvid" src="video/My Movie.mp4" muted loop playsinline autoplay preload="auto"></video>
-   ```
+### Hero video
 
-3. Prefer MP4 (H.264) for widest browser support. Keep the file size practical for mobile visitors.
+- Video: `video/hero.mp4`
+- Poster: `video/hero-poster.jpg`  
+Paths are set on the `<video>` in `index.html` (`data-src` and `poster`). Prefer MP4 (H.264); keep the file size practical for mobile.
 
-### Update the phone number
+### Phone number
 
-The public number is **+91 8965833487**.
+Public number: **+91 8965833487**
 
-Change it in **all** of these places in `index.html`:
+Update it in:
 
-1. The JS constant near the bottom:
-
-   ```js
-   var PHONE = "918965833487"; // country code + number, no + or spaces
-   ```
-
-2. Every `tel:+918965833487` link (Call now, contact section, footer).
-3. Every `https://wa.me/918965833487` WhatsApp link.
-
-If you only change one place, some buttons will still show the old number.
+1. `js/main.js` — `var PHONE = "918965833487"`
+2. `scripts/build-trips.mjs` — `PHONE` constant, then re-run the build
+3. Every `tel:+918965833487` and `https://wa.me/918965833487` link in `index.html` (and regenerated trip pages)
 
 ---
 
@@ -144,62 +104,46 @@ If you only change one place, some buttons will still show the old number.
 | Colour | Hex | Role |
 | --- | --- | --- |
 | Black | `#050505` | Main background |
-| Royal sky blue | `#2f7fee` | Accent (logo highlight, buttons, links) |
+| Royal sky blue | `#2a72e0` | Accent (buttons, links, logo) |
+| Sand | `#d4c4a8` | Ticket / stamp details |
 
-These are set as CSS variables at the top of `index.html`:
-
-```css
---bg: #050505;
---blue: #2f7fee;
-```
+Defined as CSS variables in `css/style.css` (`--color-accent`, `--bg`, `--sand`, and short aliases like `--blue`).
 
 ---
 
-## How to deploy for free
+## How to deploy
 
-Because this is a static site (just HTML + assets), you can host it for free on:
+Static site — no build command required for hosting (optional: run `node scripts/build-trips.mjs` before deploy if you changed trips).
 
-### Netlify (Drop)
+### Netlify
 
-1. Go to [netlify.com](https://www.netlify.com) and sign up.
-2. Drag and drop this whole project folder onto Netlify Drop, **or** connect a GitHub repo.
-3. Netlify gives you a free URL. You can add a custom domain later.
+Connect the GitHub repo or drag the project folder onto Netlify Drop. Publish directory: project root.
 
 ### GitHub Pages
 
-1. Push this project to a GitHub repository.
-2. Repo **Settings** → **Pages**.
-3. Set the source to the branch that contains `index.html` (usually `main`), root folder `/`.
-4. After a minute, open the GitHub Pages URL.
+1. Push to GitHub (this repo already has `origin`).
+2. **Settings → Pages** → deploy from `main`, folder `/`.
+3. Open the Pages URL once it builds.
 
 ### Cloudflare Pages / Vercel
 
-Same idea: connect the repo (or upload the folder) and set the publish directory to the project root. No build command needed.
+Connect the repo, publish directory = root, no build command (or set build to `node scripts/build-trips.mjs` if you want pages regenerated on each deploy).
 
 ---
 
-## Before going live — checklist
+## Before going live
 
-Use this before you share the site publicly:
-
-- [ ] All three trip cards show the correct **dates, prices, and day plans**
-- [ ] Trip photos load (Kutch, Manali, Bhutan) and look sharp on phone + desktop
-- [ ] Hero video path is correct and plays (or remove/hide the video if you’re not ready)
-- [ ] Phone number is **+91 8965833487** everywhere (`tel:` links, WhatsApp, and `PHONE` in JS)
-- [ ] WhatsApp links open a chat with a sensible starter message
-- [ ] Instagram link goes to [instagram.com/unmapped.on](https://www.instagram.com/unmapped.on)
-- [ ] “Call now”, floating WhatsApp button, and contact section all work on mobile
-- [ ] FAQ and policies text matches what you actually offer (refunds, inclusions, safety)
-- [ ] Host photo (`images/host.jpg`) is added if you want a face on the About section
-- [ ] Page title and meta description feel right when you share the link (WhatsApp / Instagram preview)
-- [ ] You’ve tested on a real phone, not only on a laptop
-- [ ] Free host is set up and the live URL opens without a 404
+- [ ] Trip dates, prices, and day plans are correct in `data/trips.json`
+- [ ] Trip pages rebuilt after JSON edits (`node scripts/build-trips.mjs`)
+- [ ] Trip photos load; hero video/poster paths work
+- [ ] Phone is **+91 8965833487** on home and trip pages
+- [ ] WhatsApp and Instagram links work on a phone
+- [ ] Optional: add `images/host.jpg` and real memory photos
+- [ ] Share preview (title / description / OG image) looks right
 
 ---
 
-## Need help booking a trip?
-
-Travellers should message or call the host:
+## Contact
 
 - **Phone:** +91 8965833487  
 - **WhatsApp:** [wa.me/918965833487](https://wa.me/918965833487)  

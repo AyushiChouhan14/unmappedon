@@ -207,6 +207,21 @@ function renderMemories(MEM) {
   });
 }
 
+// ---- about host photo (only show if images/host.jpg loads) ----
+(function () {
+  var img = document.getElementById("host-photo");
+  if (!img) return;
+  var probe = new Image();
+  probe.onload = function () {
+    img.src = "images/host.jpg";
+    img.hidden = false;
+  };
+  probe.onerror = function () {
+    img.remove();
+  };
+  probe.src = "images/host.jpg";
+})();
+
 // ---- video ----
 var vid = document.getElementById("vid");
 var hero = document.getElementById("hero");
