@@ -178,10 +178,18 @@ function renderMemories(MEM) {
 // ---- video ----
 var vid = document.getElementById("vid");
 var hero = document.getElementById("hero");
-vid.addEventListener("loadeddata", function () {
+var saveData = navigator.connection && navigator.connection.saveData;
+var reduceMotion = matchMedia("(prefers-reduced-motion:reduce)").matches;
+if (saveData || reduceMotion) {
+  // Poster only — do not load the video file
   hero.classList.add("hasvid");
-  vid.play().catch(function () {});
-});
+} else {
+  vid.src = vid.getAttribute("data-src");
+  vid.addEventListener("loadeddata", function () {
+    hero.classList.add("hasvid");
+    vid.play().catch(function () {});
+  });
+}
 
 // ---- smooth scroll ----
 var lenis = null;
