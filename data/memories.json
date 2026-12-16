@@ -3,36 +3,36 @@
     "cap": "Your trip photo",
     "h": 230,
     "c": ["#1b2f55", "#2f7fee"],
-    "i": "📷"
+    "icon": "photo"
   },
   {
     "cap": "Group sunset",
     "h": 300,
     "c": ["#2a2350", "#5b9bf5"],
-    "i": "📷"
+    "icon": "photo"
   },
   {
     "cap": "Trip vlog",
     "h": 210,
     "c": ["#12424a", "#47d1bd"],
-    "i": "▶"
+    "icon": "video"
   },
   {
     "cap": "Road day",
     "h": 280,
     "c": ["#1d3b4a", "#2f7fee"],
-    "i": "📷"
+    "icon": "photo"
   },
   {
     "cap": "First night together",
     "h": 240,
     "c": ["#243049", "#9db8ff"],
-    "i": "📷"
+    "icon": "photo"
   },
   {
     "cap": "Summit smiles",
     "h": 300,
     "c": ["#1b2f55", "#47d1bd"],
-    "i": "📷"
+    "icon": "photo"
   }
 ]

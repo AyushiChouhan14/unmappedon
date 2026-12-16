@@ -1,7 +1,8 @@
 var PHONE = "918965833487"; // country code + number, no + or spaces
 var TRIPS = [];
 var tab = "upcoming";
-var grid = document.getElementById("grid");
+var grid = document.getElementById("trips-panel");
+var tabsEl = document.querySelector("#trips .tabs");
 
 // Card art colours (same look as before; keyed by trip slug)
 var COLORS = {
@@ -13,6 +14,11 @@ var DEFAULT_COLORS = ["#1b2f55", "#2f7fee"];
 
 var BOOK = "Pay a small advance to confirm your seat. Payment details are shared on WhatsApp.";
 var CANCEL = "Refund rules are shared in writing before you pay.";
+
+var ICON_PHOTO =
+  '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.2-2h5.6L16 6"/></svg>';
+var ICON_VIDEO =
+  '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg>';
 
 var dlg = document.createElement("dialog");
 dlg.setAttribute("data-lenis-prevent", "");
@@ -57,10 +63,10 @@ function render() {
           t.days +
           "</span></div><p>" +
           t.blurb +
-          '</p>' +
+          "</p>" +
           '<div class="foot"><div class="price">' +
           t.price +
-          "<small>per person</small></div><button class=\"btn gold\" data-i=\"" +
+          '<small>per person</small></div><button class="btn gold" data-i="' +
           TRIPS.indexOf(t) +
           '">View details</button></div></div></article>'
         );
@@ -71,9 +77,13 @@ function render() {
 
 function setTab(t) {
   tab = t;
-  document.querySelectorAll(".tabs button").forEach(function (b) {
-    b.setAttribute("aria-selected", b.dataset.tab === t);
+  document.querySelectorAll("#trips .tabs [role=tab]").forEach(function (b) {
+    var on = b.dataset.tab === t;
+    b.setAttribute("aria-selected", on);
+    b.tabIndex = on ? 0 : -1;
   });
+  var active = document.getElementById("tab-" + t);
+  if (active) grid.setAttribute("aria-labelledby", active.id);
   render();
 }
 
@@ -100,6 +110,29 @@ document.querySelectorAll("[data-tab]").forEach(function (el) {
   });
 });
 
+if (tabsEl) {
+  tabsEl.addEventListener("keydown", function (e) {
+    var tabs = Array.prototype.slice.call(
+      tabsEl.querySelectorAll('[role="tab"]')
+    );
+    var i = tabs.findIndex(function (b) {
+      return b.getAttribute("aria-selected") === "true";
+    });
+    if (i < 0) return;
+    var next = i;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown")
+      next = (i + 1) % tabs.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+      next = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    setTab(tabs[next].dataset.tab);
+    tabs[next].focus();
+  });
+}
+
 burger.addEventListener("click", function () {
   var o = links.classList.toggle("open");
   burger.classList.toggle("open", o);
@@ -108,6 +141,13 @@ burger.addEventListener("click", function () {
 links.querySelectorAll("a").forEach(function (a) {
   a.addEventListener("click", closeMenu);
 });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && links.classList.contains("open")) closeMenu();
+});
+
+function memIcon(type) {
+  return type === "video" ? ICON_VIDEO : ICON_PHOTO;
+}
 
 function renderMemories(MEM) {
   var mem = document.getElementById("mem");
@@ -126,24 +166,12 @@ function renderMemories(MEM) {
             "px;background:linear-gradient(150deg," +
             m.c[0] +
             ',#07080c)">' +
-            m.i +
+            memIcon(m.icon) +
             "<small>" +
             m.cap +
             "</small></div>") +
         "</figure>"
     );
-  });
-  document.getElementById("mf").addEventListener("change", function (e) {
-    Array.from(e.target.files).forEach(function (f) {
-      var u = URL.createObjectURL(f);
-      var g = document.createElement("figure");
-      g.className = "m";
-      g.innerHTML =
-        f.type.indexOf("video") === 0
-          ? '<video src="' + u + '" controls playsinline></video>'
-          : '<img src="' + u + '" alt="Trip memory">';
-      mem.prepend(g);
-    });
   });
 }
 
@@ -153,13 +181,6 @@ var hero = document.getElementById("hero");
 vid.addEventListener("loadeddata", function () {
   hero.classList.add("hasvid");
   vid.play().catch(function () {});
-});
-document.getElementById("vf").addEventListener("change", function (e) {
-  var f = e.target.files[0];
-  if (f) {
-    vid.src = URL.createObjectURL(f);
-    vid.load();
-  }
 });
 
 // ---- smooth scroll ----
@@ -183,6 +204,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     if (t) {
       e.preventDefault();
       go(t);
+      if (h === "#top") t.focus({ preventScroll: true });
     }
   });
 });
@@ -242,11 +264,17 @@ function li(a) {
     })
     .join("");
 }
-function openDlg(h) {
+function openDlg(title, body) {
+  dlg.setAttribute("aria-labelledby", "dlg-title");
   dlg.innerHTML =
-    '<div class="dg"><button class="dx" aria-label="Close" onclick="dlg.close()">×</button>' +
-    h +
+    '<div class="dg"><button type="button" class="dx" aria-label="Close">×</button><h3 id="dlg-title">' +
+    title +
+    "</h3>" +
+    body +
     "</div>";
+  dlg.querySelector(".dx").addEventListener("click", function () {
+    dlg.close();
+  });
   dlg.showModal();
   dlg.scrollTop = 0;
   if (lenis) lenis.stop();
@@ -261,9 +289,8 @@ dlg.addEventListener("click", function (e) {
 function openTrip(i) {
   var t = TRIPS[i];
   openDlg(
-    "<h3>" +
-      t.name +
-      '</h3><div class="meta"><span>' +
+    t.name,
+    '<div class="meta"><span>' +
       t.date +
       "</span><span>" +
       t.days +
@@ -316,14 +343,12 @@ grid.addEventListener("click", function (e) {
 document.getElementById("pol").addEventListener("click", function (e) {
   e.preventDefault();
   openDlg(
-    "<h3>Policies</h3><h4>Booking</h4><ul><li>Your seat is confirmed after you pay the advance.</li></ul><h4>Cancellation and refunds</h4><ul><li>" +
+    "Policies",
+    "<h4>Booking</h4><ul><li>Your seat is confirmed after you pay the advance.</li></ul><h4>Cancellation and refunds</h4><ul><li>" +
       CANCEL +
       "</li></ul><h4>Safety</h4><ul><li>Please follow your host’s instructions during the trip.</li><li>Plans can change due to weather or road conditions.</li></ul><h4>Privacy</h4><ul><li>We use your name and phone number only to plan your trip and contact you. We never sell your details.</li></ul>"
   );
 });
-
-// Expose dlg for the inline close button
-window.dlg = dlg;
 
 Promise.all([
   fetch("data/trips.json").then(function (r) {

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bk" viewBox="0 0 64 36"><circle cx="11" cy="26" r="8"/><circle cx="53" cy="26" r="8"/><path d="M11 26l11-12h18l13 12M22 14l-4-7h-7M40 14l-3-6h-7M28 26l8-12"/></symbol></svg>
 
 <header>
@@ -35,10 +36,9 @@
 <div class="road"><i id="fill"></i><svg class="bk rider" id="rider" viewBox="0 0 64 36"><use href="#bk"/></svg></div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <div class="hero" id="hero">
   <video id="vid" class="bgvid" src="video/hero.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
-  <label class="btn pv">Preview my video<input type="file" accept="video/*" id="vf" hidden></label>
   <div class="hroad"></div><svg class="bk hbike" viewBox="0 0 64 36" aria-hidden="true"><use href="#bk"/></svg>
   <svg class="topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path d="M-50 620C150 520 260 700 470 600S760 380 960 470 1180 380 1260 330"/>
@@ -58,9 +58,9 @@
       <a class="btn" href="https://wa.me/918965833487?text=Hi%20unmappedOn%2C%20I%20want%20to%20know%20more%20about%20your%20trips" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
     <div class="stats">
-      <div><strong>10–15</strong>people per trip</div>
-      <div><strong>India + World</strong>destinations</div>
-      <div><strong>1 host</strong>with you throughout</div>
+      <div><strong>10–15</strong> people per trip</div>
+      <div><strong>India + World</strong> destinations</div>
+      <div><strong>1 host</strong> with you throughout</div>
     </div>
   </div>
 </div>
@@ -71,12 +71,12 @@
       <h2>Pick your next escape</h2>
       <p>Every price includes stay, local transport, a trip host and a group that’s ready to have fun.</p>
     </div>
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="upcoming" aria-selected="true">Upcoming trips</button>
-      <button role="tab" data-tab="india" aria-selected="false">India trips</button>
-      <button role="tab" data-tab="intl" aria-selected="false">International trips</button>
+    <div class="tabs" role="tablist" aria-label="Trip categories">
+      <button role="tab" id="tab-upcoming" data-tab="upcoming" aria-selected="true" aria-controls="trips-panel" tabindex="0">Upcoming trips</button>
+      <button role="tab" id="tab-india" data-tab="india" aria-selected="false" aria-controls="trips-panel" tabindex="-1">India trips</button>
+      <button role="tab" id="tab-intl" data-tab="intl" aria-selected="false" aria-controls="trips-panel" tabindex="-1">International trips</button>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="trips-panel" role="tabpanel" aria-labelledby="tab-upcoming"></div>
   </div>
 </section>
 
@@ -107,7 +107,6 @@
   <div class="wrap">
     <div class="sec-head"><h2>Happy memories</h2><p>Photos and vlogs from our trips, shared by the people who were there.</p></div>
     <div class="mem" id="mem"></div>
-    <label class="btn" style="margin-top:26px">Add photos or vlogs from my PC<input type="file" id="mf" multiple accept="image/*,video/*" hidden></label>
   </div>
 </section>
 
@@ -118,9 +117,9 @@
       <p>Honest tips from the road. Real trips, real mistakes, real favourites.</p>
     </div>
     <div class="posts">
-      <article class="post"><small>Solo travel</small><h3>How to join a group trip when you know nobody</h3><p>What the first evening feels like, and why it’s easier than you think.</p><b>Read story</b></article>
-      <article class="post"><small>Packing</small><h3>The 10-item packing list for any mountain trip</h3><p>Pack light, stay warm and skip the stuff you’ll never use.</p><b>Read story</b></article>
-      <article class="post"><small>Budget</small><h3>Plan a trip under ₹20,000 without feeling broke</h3><p>Where to save, where to spend and what to skip.</p><b>Read story</b></article>
+      <article class="post"><small>Solo travel</small><h3>How to join a group trip when you know nobody</h3><p>What the first evening feels like, and why it’s easier than you think.</p><span class="coming">Coming soon</span></article>
+      <article class="post"><small>Packing</small><h3>The 10-item packing list for any mountain trip</h3><p>Pack light, stay warm and skip the stuff you’ll never use.</p><span class="coming">Coming soon</span></article>
+      <article class="post"><small>Budget</small><h3>Plan a trip under ₹20,000 without feeling broke</h3><p>Where to save, where to spend and what to skip.</p><span class="coming">Coming soon</span></article>
     </div>
   </div>
 </section>
