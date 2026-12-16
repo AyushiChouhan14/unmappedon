@@ -1,0 +1,22 @@
+---
+description: UnmappedOn brand, voice, visual, and coding rules
+alwaysApply: true
+---
+
+# UnmappedOn
+
+**Project:** UnmappedOn, a real, live group-travel brand run by one host from Bhopal, India. Not a demo.
+
+**Audience:** Indian travellers aged 20-35, mostly on mobile, who want to join group trips alone or with friends.
+
+**Voice:** warm, first person ("I plan, I travel with you"), short sentences, friendly Indian travel humour. No corporate buzzwords.
+
+**Visual style:** black base (#050505), royal sky blue accent (#2f7fee), soft off-white text, one small warm sand colour for paper/ticket details. Fonts: Bricolage Grotesque for headings, DM Sans for body.
+
+**Signature details:** topographic map lines, bike and road motifs, ticket-stub cards, passport-stamp badges, real photography.
+
+**Avoid:** purple gradients, floating blobs, emoji used as icons, identical symmetrical card grids everywhere, words like "unlock", "elevate", "seamless", lorem ipsum, stock-photo feel.
+
+**Tech:** plain HTML, CSS and JavaScript, no frameworks unless I ask. Mobile-first. Keep files small and fast. Accessible: alt text, focus states, 4.5:1 contrast, respect prefers-reduced-motion.
+
+**Working style:** make small changes, never delete my content without asking, explain what changed in simple words.
