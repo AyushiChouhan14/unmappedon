@@ -36,9 +36,7 @@ function art(c, img) {
     (img
       ? '<img src="' + img + '" alt="" loading="lazy" onerror="this.remove()">'
       : "") +
-    '<span class="tag" style="color:' +
-    c[1] +
-    '">__T__</span></div>'
+    "</div>"
   );
 }
 
@@ -54,17 +52,21 @@ function render() {
           '<article class="trip" style="animation-delay:' +
           i * 70 +
           'ms">' +
-          art(c, t.image).replace("__T__", t.where) +
-          '<div class="body"><h3>' +
+          art(c, t.image) +
+          '<div class="perf" aria-hidden="true"><span class="dash"></span></div>' +
+          '<div class="body">' +
+          '<span class="stamp">' +
+          t.where +
+          "</span><h3>" +
           t.name +
-          '</h3><div class="meta"><span>' +
-          t.date +
-          "</span><span>" +
+          '</h3><div class="route"><span class="route-line" aria-hidden="true"></span><span class="route-days">' +
           t.days +
+          '</span></div><div class="meta"><span>' +
+          t.date +
           "</span></div><p>" +
           t.blurb +
           "</p>" +
-          '<div class="foot"><div class="price">' +
+          '<div class="stub"><div class="price">' +
           t.price +
           '<small>per person</small></div><button class="btn gold" data-i="' +
           TRIPS.indexOf(t) +
