@@ -754,3 +754,78 @@ dialog[open]{animation:dg var(--dur-enter) var(--ease-reveal)}
 .ava{width:64px;height:64px;border-radius:var(--radius-full);background:var(--blue);display:grid;place-items:center;font:800 var(--text-5xl) var(--font-display);position:relative;overflow:hidden;flex:none}
 .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:560px){.dg .cols{grid-template-columns:1fr}}
+
+/* ---- finishing texture: film grain ---- */
+.grain{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  pointer-events:none;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:180px 180px;
+  mix-blend-mode:overlay;
+}
+
+/* ---- topographic lines (how / soon / footer only) ---- */
+#how,#soon,footer{position:relative;isolation:isolate}
+#how > .wrap,#soon > .wrap,footer > .wrap{position:relative;z-index:1}
+.topo-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  opacity:.14;
+  overflow:hidden;
+}
+.topo-bg path{
+  fill:none;
+  stroke:var(--blue);
+  stroke-width:1;
+  opacity:.45;
+}
+.topo-bg path:nth-child(even){
+  stroke:var(--mute);
+  opacity:.35;
+}
+#soon .topo-bg{opacity:.12}
+footer .topo-bg{opacity:.1}
+
+/* ---- signature scroll route (desktop left rail) ---- */
+.side-route{
+  display:none;
+  position:absolute;
+  top:0;
+  left:0;
+  width:40px;
+  pointer-events:none;
+  z-index:3;
+  color:var(--blue);
+}
+.side-route-svg{display:block;width:40px;height:100%;overflow:visible}
+.side-route-path{opacity:.5}
+.side-route-stops circle{
+  fill:var(--bg);
+  stroke:var(--blue);
+  stroke-width:2;
+}
+.side-route-bike{
+  color:var(--blue);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+@media(min-width:1200px){
+  .side-route{display:block;left:max(10px,calc((100vw - var(--wrap-max)) / 2 - 58px))}
+}
+@media(min-width:1440px){
+  .side-route{left:max(16px,calc((100vw - var(--wrap-max)) / 2 - 74px))}
+}
+@media(prefers-reduced-motion:reduce){
+  .grain{opacity:.04}
+}

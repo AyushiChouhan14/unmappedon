@@ -270,6 +270,83 @@ addEventListener("scroll", upd, { passive: true });
 addEventListener("resize", upd);
 upd();
 
+// ---- signature side route (desktop left rail; ~70 lines) ----
+var sideRoute = (function () {
+  var rail = document.getElementById("side-route");
+  var path = document.getElementById("side-path");
+  var stopsEl = document.getElementById("side-stops");
+  var bike = document.getElementById("side-bike");
+  var ids = ["trips", "how", "soon", "memories", "contact"];
+  var len = 0;
+  var ready = false;
+  var ticking = false;
+  var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  function build() {
+    if (innerWidth < 1200) {
+      ready = false;
+      return;
+    }
+    var main = document.querySelector("main");
+    var origin = main.getBoundingClientRect().top + scrollY;
+    var pts = ids.map(function (id) {
+      var r = document.getElementById(id).getBoundingClientRect();
+      return r.top + scrollY + Math.min(72, r.height * 0.18) - origin;
+    });
+    var h = Math.ceil(pts[pts.length - 1] + 48);
+    rail.style.top = origin + "px";
+    rail.style.height = h + "px";
+    rail.querySelector("svg").setAttribute("viewBox", "0 0 40 " + h);
+    var d = "M20 " + pts[0].toFixed(1);
+    for (var i = 1; i < pts.length; i++) {
+      var mid = ((pts[i - 1] + pts[i]) / 2).toFixed(1);
+      d += " C12 " + mid + " 28 " + mid + " 20 " + pts[i].toFixed(1);
+    }
+    path.setAttribute("d", d);
+    len = path.getTotalLength();
+    path.style.strokeDasharray = String(len);
+    path.style.strokeDashoffset = String(len);
+    stopsEl.innerHTML = pts
+      .map(function (y) {
+        return '<circle cx="20" cy="' + y.toFixed(1) + '" r="4"/>';
+      })
+      .join("");
+    ready = true;
+    if (reduce) {
+      path.style.strokeDasharray = "2.5 7";
+      path.style.strokeDashoffset = "0";
+      var end = path.getPointAtLength(len);
+      bike.setAttribute("transform", "translate(20 " + end.y + ")");
+    } else paint();
+  }
+
+  function paint() {
+    if (!ready || reduce) return;
+    var first = document.getElementById(ids[0]);
+    var last = document.getElementById(ids[ids.length - 1]);
+    var a = first.getBoundingClientRect().top + scrollY - innerHeight * 0.4;
+    var b = last.getBoundingClientRect().top + scrollY - innerHeight * 0.35;
+    var t = b > a ? Math.min(1, Math.max(0, (scrollY - a) / (b - a))) : 0;
+    var drawn = len * t;
+    path.style.strokeDashoffset = String(len - drawn);
+    var pt = path.getPointAtLength(Math.max(0, drawn));
+    bike.setAttribute("transform", "translate(20 " + pt.y + ")");
+  }
+
+  function onScroll() {
+    if (ticking || reduce) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      paint();
+      ticking = false;
+    });
+  }
+
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", build);
+  return { build: build };
+})();
+
 // ---- trip details, booking, policies ----
 function li(a) {
   return a
@@ -380,10 +457,12 @@ Promise.all([
     renderMemories(results[1]);
     setupReveal();
     upd();
+    sideRoute.build();
   })
   .catch(function (err) {
     console.error(err);
     grid.innerHTML =
       '<p style="color:var(--mute)">Could not load trips. Open this site with Live Server (not as a local file).</p>';
     setupReveal();
+    sideRoute.build();
   });
