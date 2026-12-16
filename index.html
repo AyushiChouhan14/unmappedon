@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -83,10 +83,25 @@
 <section id="how">
   <div class="wrap">
     <div class="sec-head"><h2>How it works</h2><p>From hello to hitting the road in three simple steps.</p></div>
-    <div class="steps">
-      <div class="step"><b>1</b><h3>Pick a trip</h3><p>Choose a destination and dates that fit you. Going solo is completely fine.</p></div>
-      <div class="step"><b>2</b><h3>Say hi on WhatsApp</h3><p>Message me directly. I answer your questions and confirm your spot.</p></div>
-      <div class="step"><b>3</b><h3>Pack and ride</h3><p>Meet your group, hit the road and let me handle the rest.</p></div>
+    <div class="journey">
+      <ol class="journey-stops">
+        <li class="stop">
+          <b class="stop-num" aria-hidden="true">1</b>
+          <h3>Pick a trip</h3>
+          <p>Choose a destination and dates that fit you. Going solo is completely fine.</p>
+        </li>
+        <li class="stop">
+          <b class="stop-num" aria-hidden="true">2</b>
+          <h3>Say hi on WhatsApp</h3>
+          <p>Message me directly. I answer your questions and confirm your spot.</p>
+        </li>
+        <li class="stop">
+          <b class="stop-num" aria-hidden="true">3</b>
+          <h3>Pack and ride</h3>
+          <p>Meet your group, hit the road and let me handle the rest.</p>
+        </li>
+      </ol>
+      <div class="journey-bike" aria-hidden="true"><svg class="bk" viewBox="0 0 64 36"><use href="#bk"/></svg></div>
     </div>
   </div>
 </section>
@@ -95,10 +110,26 @@
   <div class="wrap">
     <div class="sec-head"><h2>Coming soon</h2><p>Two new things from the unmappedOn world. Message us to be the first to know.</p></div>
     <div class="mysgrid">
-      <div class="mys"><div class="mimg"><svg class="sil" viewBox="0 0 200 160"><path d="M60 70h80v50q0 22-40 22t-40-22zM140 80h14q16 0 16 18t-20 16"/><path d="M80 52q-8-10 0-20M100 52q-8-10 0-20M120 52q-8-10 0-20" fill="none"/></svg><b class="q">?</b></div>
-        <span class="nl">Not launched yet</span><h3>Unmapped Garage</h3><p>A cafe for riders and travellers. Coffee, stories and routes. Coming to Bhopal.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/918965833487?text=Hi%20UnmappedOn%2C%20please%20notify%20me%20when%20Unmapped%20Garage%20opens">Notify me</a></div>
-      <div class="mys"><div class="mimg"><svg class="sil" viewBox="0 0 400 160"><path d="M70 20l30 14 30-14 40 20 20 60-28 8-4-28v70H42V80l-4 28-28-8 20-60z"/><path d="M270 22q30 22 60 0l40 20-15 30-17-8v68h-76V64l-17 8-15-30z"/></svg><b class="q">?</b></div>
-        <span class="nl">Not launched yet</span><h3>Unmapped Original</h3><p>Our own biker jackets and T-shirts, made for the road. Drops soon.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/918965833487?text=Hi%20UnmappedOn%2C%20please%20notify%20me%20when%20Unmapped%20Original%20drops">Notify me</a></div>
+      <div class="mys">
+        <div class="mimg">
+          <svg class="sil" viewBox="0 0 200 160" aria-hidden="true"><path d="M60 70h80v50q0 22-40 22t-40-22zM140 80h14q16 0 16 18t-20 16"/><path d="M80 52q-8-10 0-20M100 52q-8-10 0-20M120 52q-8-10 0-20" fill="none"/></svg>
+          <b class="q">?</b>
+          <span class="nl">Not launched yet</span>
+        </div>
+        <h3>Unmapped Garage</h3>
+        <p>A cafe for riders and travellers. Coffee, stories and routes. Coming to Bhopal.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/918965833487?text=Hi%20UnmappedOn%2C%20please%20notify%20me%20when%20Unmapped%20Garage%20opens">Notify me</a>
+      </div>
+      <div class="mys">
+        <div class="mimg">
+          <svg class="sil" viewBox="0 0 400 160" aria-hidden="true"><path d="M70 20l30 14 30-14 40 20 20 60-28 8-4-28v70H42V80l-4 28-28-8 20-60z"/><path d="M270 22q30 22 60 0l40 20-15 30-17-8v68h-76V64l-17 8-15-30z"/></svg>
+          <b class="q">?</b>
+          <span class="nl">Not launched yet</span>
+        </div>
+        <h3>Unmapped Original</h3>
+        <p>Our own biker jackets and T-shirts, made for the road. Drops soon.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/918965833487?text=Hi%20UnmappedOn%2C%20please%20notify%20me%20when%20Unmapped%20Original%20drops">Notify me</a>
+      </div>
     </div>
   </div>
 </section>
@@ -127,12 +158,24 @@
 <section id="safe">
   <div class="wrap">
     <div class="sec-head"><h2>Travel with confidence</h2><p>What you can expect before and during every trip.</p></div>
-    <div class="steps">
-      <div class="step"><h3>Small groups</h3><p>Fewer people means real conversations and a safer, calmer trip.</p></div>
-      <div class="step"><h3>Host throughout</h3><p>I’m with the group from the first day to the last.</p></div>
-      <div class="step"><h3>Emergency contact</h3><p>You get my number and your trip details before we leave.</p></div>
-      <div class="step"><h3>Clear policies</h3><p>Booking, cancellation and refund rules are shared before you pay.</p></div>
-    </div>
+    <ul class="checks">
+      <li class="check">
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div><h3>Small groups</h3><p>Fewer people means real conversations and a safer, calmer trip.</p></div>
+      </li>
+      <li class="check">
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div><h3>Host throughout</h3><p>I’m with the group from the first day to the last.</p></div>
+      </li>
+      <li class="check">
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div><h3>Emergency contact</h3><p>You get my number and your trip details before we leave.</p></div>
+      </li>
+      <li class="check">
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <div><h3>Clear policies</h3><p>Booking, cancellation and refund rules are shared before you pay.</p></div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -151,17 +194,20 @@
 
 <section id="about">
   <div class="wrap about">
-    <div>
-      <div class="host"><div class="ava"><span>U</span><img src="images/host.jpg" alt="Your host" onerror="this.remove()"></div><div><b>Your host and guide</b><small>Planner, guide and friend on every trip</small></div></div>
-      <h2 style="font-size:clamp(30px,5vw,46px);margin-bottom:18px">Travel is better with people</h2>
+    <div class="about-photo">
+      <div class="ava"><span>U</span><img src="images/host.jpg" alt="Your host" onerror="this.remove()"></div>
+      <div class="host-meta"><b>Your host and guide</b><small>Planner, guide and friend on every trip</small></div>
+    </div>
+    <div class="about-copy">
+      <h2>Travel is better with people</h2>
       <p>unmappedOn started with one idea: the best trips aren’t about places, they’re about who you share them with. I’m a travel planner, a guide and, by the end of the trip, usually a friend.</p>
       <p>I bring together solo travellers and friend groups, handle the plans and stay with you on the ground, so the only thing left to do is enjoy it.</p>
       <a class="btn gold" href="#contact">Plan a trip with me</a>
-    </div>
-    <div class="vals">
-      <div><h3>Meet your people</h3><p>Small groups, matched by vibe, with icebreakers that don’t feel forced.</p></div>
-      <div><h3>No stress planning</h3><p>Stay, transport and activities are sorted before you pack.</p></div>
-      <div><h3>A host who’s there</h3><p>One person with you from the first hello to the last goodbye.</p></div>
+      <div class="vals">
+        <div><h3>Meet your people</h3><p>Small groups, matched by vibe, with icebreakers that don’t feel forced.</p></div>
+        <div><h3>No stress planning</h3><p>Stay, transport and activities are sorted before you pack.</p></div>
+        <div><h3>A host who’s there</h3><p>One person with you from the first hello to the last goodbye.</p></div>
+      </div>
     </div>
   </div>
 </section>

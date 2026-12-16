@@ -153,10 +153,14 @@ function memIcon(type) {
 
 function renderMemories(MEM) {
   var mem = document.getElementById("mem");
-  MEM.forEach(function (m) {
+  MEM.forEach(function (m, i) {
     mem.insertAdjacentHTML(
       "beforeend",
-      '<figure class="m">' +
+      '<figure class="m" style="--tilt:' +
+        ((i % 5) - 2) * 2.2 +
+        "deg;--lift:" +
+        ((i % 3) - 1) * 10 +
+        'px">' +
         (m.src
           ? '<img src="' +
             m.src +
@@ -169,10 +173,10 @@ function renderMemories(MEM) {
             m.c[0] +
             ',#07080c)">' +
             memIcon(m.icon) +
-            "<small>" +
-            m.cap +
-            "</small></div>") +
-        "</figure>"
+            "</div>") +
+        '<figcaption class="mc">' +
+        m.cap +
+        "</figcaption></figure>"
     );
   });
 }
@@ -237,7 +241,7 @@ function setupReveal() {
       : null;
   document
     .querySelectorAll(
-      ".sec-head,.tabs,.mys,.post,.vals>div,.about>div,.contact,.step,.faq details,.m"
+      ".sec-head,.tabs,.mys,.post,.vals>div,.about-photo,.about-copy,.contact,.stop,.check,.faq details,.m"
     )
     .forEach(function (el) {
       el.classList.add("rv");
