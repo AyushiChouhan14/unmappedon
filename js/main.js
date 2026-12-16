@@ -12,7 +12,6 @@ var COLORS = {
 };
 var DEFAULT_COLORS = ["#1b2f55", "#2f7fee"];
 
-var BOOK = "Pay a small advance to confirm your seat. Payment details are shared on WhatsApp.";
 var CANCEL = "Refund rules are shared in writing before you pay.";
 
 var ICON_PHOTO =
@@ -68,9 +67,9 @@ function render() {
           "</p>" +
           '<div class="stub"><div class="price">' +
           t.price +
-          '<small>per person</small></div><button class="btn gold" data-i="' +
-          TRIPS.indexOf(t) +
-          '">View details</button></div></div></article>'
+          '<small>per person</small></div><a class="btn gold" href="/trips/' +
+          t.slug +
+          '.html">View details</a></div></div></article>'
         );
       })
       .join("") ||
@@ -347,14 +346,7 @@ var sideRoute = (function () {
   return { build: build };
 })();
 
-// ---- trip details, booking, policies ----
-function li(a) {
-  return a
-    .map(function (x) {
-      return "<li>" + x + "</li>";
-    })
-    .join("");
-}
+// ---- policies dialog ----
 function openDlg(title, body) {
   dlg.setAttribute("aria-labelledby", "dlg-title");
   dlg.innerHTML =
@@ -375,60 +367,6 @@ dlg.addEventListener("close", function () {
 });
 dlg.addEventListener("click", function (e) {
   if (e.target === dlg) dlg.close();
-});
-
-function openTrip(i) {
-  var t = TRIPS[i];
-  openDlg(
-    t.name,
-    '<div class="meta"><span>' +
-      t.date +
-      "</span><span>" +
-      t.days +
-      "</span><span>" +
-      t.price +
-      " per person</span></div><h4>Day by day</h4><ol>" +
-      li(t.plan) +
-      '</ol><div class="cols"><div><h4>Included</h4><ul>' +
-      li(t.included) +
-      "</ul></div><div><h4>Not included</h4><ul>" +
-      li(t.excluded) +
-      "</ul></div></div><h4>Good to know</h4><ul><li><b>Starts at:</b> " +
-      t.start +
-      "</li><li><b>Difficulty:</b> " +
-      t.level +
-      "</li><li><b>Booking:</b> " +
-      BOOK +
-      "</li><li><b>Cancellation:</b> " +
-      CANCEL +
-      '</li></ul><h4>Reserve your spot</h4><form class="f" id="bf"><input name="n" placeholder="Your name" required autocomplete="name"><input name="p" type="number" min="1" max="12" value="1" aria-label="Number of people"><button class="btn gold" type="submit">Book on WhatsApp</button></form><p class="note">Plans can change slightly with weather and road conditions. We confirm everything on WhatsApp.</p>'
-  );
-  document.getElementById("bf").onsubmit = function (e) {
-    e.preventDefault();
-    var f = e.target;
-    window.open(
-      "https://wa.me/" +
-        PHONE +
-        "?text=" +
-        encodeURIComponent(
-          "Hi UnmappedOn, I’m " +
-            f.n.value +
-            ". I want to book the " +
-            t.name +
-            " trip (" +
-            t.date +
-            ") for " +
-            f.p.value +
-            " person(s)."
-        ),
-      "_blank"
-    );
-  };
-}
-
-grid.addEventListener("click", function (e) {
-  var b = e.target.closest("[data-i]");
-  if (b) openTrip(+b.dataset.i);
 });
 
 document.getElementById("pol").addEventListener("click", function (e) {
